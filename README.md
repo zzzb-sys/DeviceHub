@@ -1,10 +1,10 @@
-# DeviceHub — 多协议设备采集与监控平台
+# WPF Industrial HMI
 
-面向中小型产线"多协议设备并存、运行状态不透明、报警无追溯、数据难以对接 MES"的痛点，
-设计并实现一套**配置化、插件化**的轻量设备采集与监控上位机：
-南向统一接入 S7 / Modbus TCP / Modbus RTU 异构设备，北向以 OPC UA Server / MQTT
-双通道对接 MES 与数据平台；中间提供实时监控、趋势曲线与历史查询、分级报警、
-历史落库与 Excel 报表、登录与用户权限，并集成运动控制（模拟卡）与视觉定位引导闭环。
+**基于 C# WPF 的工业设备多协议采集与实时监控系统**
+
+`C#` `.NET 10` `WPF` `MVVM` `PLC` `Modbus` `OPC UA` `MQTT` `SQLite` `Machine Vision` `Motion Control`
+
+DeviceHub 是面向中小型产线的 Windows 上位机。操作员可通过配置接入西门子 S7、Modbus TCP 或 Modbus RTU 设备，查看实时曲线、确认分级报警，查询历史数据并导出 Excel 报表。系统通过 OPC UA 和 MQTT 向 MES 发布设备数据。工程师可在仿真环境中使用合成相机和模拟运动卡调试视觉引导运动。
 
 > 求职作品集项目，开发过程文档见 [docs/](docs/)。
 > **119 项自动化测试**，含 S7 / Modbus TCP / Modbus RTU / OPC UA 四条真实协议栈的端到端集成测试。
@@ -60,7 +60,7 @@ dotnet run --project DeviceHub.Simulator  # 可选：独立 S7 从站模拟器�
 ## 目录结构
 
 ```
-DeviceHub/
+WPF-Industrial-HMI/
 ├── DeviceHub.Core/           # 抽象与模型：IDeviceDriver、采集引擎、IMotionControl、
 │                             #   IVisionLocator、报警引擎、TrendBuffer、存储/导出/北向接口
 ├── DeviceHub.Drivers/        # 南向驱动：Simulated、S7、Modbus TCP、Modbus RTU（共享 Modbus 协议核心）
