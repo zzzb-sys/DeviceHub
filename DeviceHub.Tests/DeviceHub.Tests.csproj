@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 集成测试在测试进程内启动 snap7 仿真服务器，需要原生库随测试输出 -->
+    <None Include="..\DeviceHub.Simulator\libs\snap7.dll" Link="snap7.dll" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Halcon 互操作层：测试直接探活/断言（本机 halcon.dll 走系统 PATH，无 HALCON 环境的机器测试自动跳过） -->
+    <Reference Include="halcondotnet">
+      <HintPath>..\DeviceHub.Vision.Halcon\libs\halcondotnet.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="MQTTnet" Version="5.2.0.1603" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DeviceHub.Core\DeviceHub.Core.csproj" />
+    <ProjectReference Include="..\DeviceHub.Drivers\DeviceHub.Drivers.csproj" />
+    <ProjectReference Include="..\DeviceHub.Simulator\DeviceHub.Simulator.csproj" />
+    <ProjectReference Include="..\DeviceHub.Vision\DeviceHub.Vision.csproj" />
+    <ProjectReference Include="..\DeviceHub.Storage\DeviceHub.Storage.csproj" />
+    <ProjectReference Include="..\DeviceHub.Northbound\DeviceHub.Northbound.csproj" />
+    <ProjectReference Include="..\DeviceHub.Vision.Halcon\DeviceHub.Vision.Halcon.csproj" />
+  </ItemGroup>
+
+</Project>
